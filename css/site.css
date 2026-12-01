@@ -125,6 +125,10 @@ details p { margin: 0 0 16px; color: var(--muted); }
   .quote { padding: 18px; }
   .quote .row, .steps, .cards, .foot__in { grid-template-columns: 1fr; }
   .sec { padding: 44px 0; }
+  body { padding-bottom: 56px; }
+  .more .more__btn { display: block; }
+  .more__body { display: none; }
+  .more.open .more__body { display: block; }
   .callbar { display: block; position: fixed; left: 0; right: 0; bottom: 0; background: var(--lime); color: var(--cedar); text-align: center; font-weight: 800; padding: 14px; text-decoration: none; z-index: 20; box-shadow: 0 -4px 14px rgba(0,0,0,.15); }
 }
 
@@ -150,3 +154,9 @@ table.routes th, table.routes td { text-align: left; padding: 10px 8px; border-b
 table.routes th { color: var(--muted); font-weight: 600; }
 .zip-city { display: block; min-height: 1.1em; margin-top: 3px; font-size: .78rem; font-weight: 600; color: var(--lime-dark); }
 .zip-city--bad { color: #c0392b; }
+
+.more__btn { display: none; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0 12px; font: inherit; font-weight: 600; font-size: .95rem; color: var(--cedar-2); cursor: pointer; }
+.more__btn span { font-weight: 400; color: var(--muted); font-size: .85rem; }
+.more__btn::before { content: "+ "; font-weight: 800; }
+.more.open .more__btn::before { content: "− "; }
+.ico { width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: 8px; }

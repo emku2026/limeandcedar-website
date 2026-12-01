@@ -6,6 +6,13 @@
   var button = form.querySelector('button[type=submit]');
   form.elements.page.value = location.pathname;
 
+  // "More options" folds the optional fields on phones (CSS hides the button on wide screens).
+  var more = form.querySelector('.more');
+  if (more) more.querySelector('.more__btn').addEventListener('click', function () {
+    var open = more.classList.toggle('open');
+    this.setAttribute('aria-expanded', open);
+  });
+
   // ZIP → "San Jose, CA" under the field, so the customer sees the ZIP is right.
   form.querySelectorAll('[data-zip]').forEach(function (input) {
     var label = input.parentNode.querySelector('.zip-city');
@@ -41,7 +48,7 @@
       '<p><span class="qmodal__hi"></span>Dan will text you <span class="qmodal__what"></span> shortly from <b class="qmodal__phone"></b>.</p>' +
       '<small>Want it faster? Give us a call.</small>' +
       '<div class="qmodal__btns"><button type="button" class="qmodal__ok">OK</button>' +
-      '<a class="qmodal__call">📞 Call </a></div></div>';
+      '<a class="qmodal__call"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>Call </a></div></div>';
     box.querySelector('.qmodal__hi').textContent = first ? 'Thanks, ' + first + '. ' : 'Thanks! ';
     var heavy = form.elements.kind && form.elements.kind.value === 'heavy';
     box.querySelector('.qmodal__what').textContent = heavy ? 'about your equipment' : 'with the rate';
