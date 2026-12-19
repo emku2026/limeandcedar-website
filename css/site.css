@@ -160,3 +160,9 @@ table.routes th { color: var(--muted); font-weight: 600; }
 .more__btn::before { content: "+ "; font-weight: 800; }
 .more.open .more__btn::before { content: "− "; }
 .ico { width: 1.1em; height: 1.1em; vertical-align: -.18em; margin-right: 8px; }
+
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.photos figcaption { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+@media (max-width: 600px) { .photos { grid-template-columns: 1fr; } }
