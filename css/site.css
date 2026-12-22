@@ -108,7 +108,7 @@ details p { margin: 0 0 16px; color: var(--muted); }
 .foot { background: #0f2a17; color: #c9d4cc; padding: 40px 0 90px; font-size: .92rem; }
 .foot a { color: #c9d4cc; }
 .foot b { color: #fff; }
-.foot__in { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+.foot__in { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 24px; }
 .foot__copy { margin-top: 24px; opacity: .6; }
 
 .callbar { display: none; }
@@ -166,3 +166,7 @@ table.routes th { color: var(--muted); font-weight: 600; }
 .photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
 .photos figcaption { font-size: .85rem; color: var(--muted); margin-top: 4px; }
 @media (max-width: 600px) { .photos { grid-template-columns: 1fr; } }
+.states { columns: 2; column-gap: 32px; padding-left: 20px; }
+.states li { margin-bottom: 8px; }
+@media (max-width: 600px) { .states { columns: 1; } }
+@media (min-width: 601px) and (max-width: 960px) { .foot__in { grid-template-columns: 1fr 1fr; } }
